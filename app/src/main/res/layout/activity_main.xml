@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3F9F3"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- App Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ShareBite ♡"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#287A50"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Good food deserves another chance."
+            android:textSize="13sp"
+            android:textColor="#668875"
+            android:layout_marginTop="5dp"/>
+
+        <!-- Welcome Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#DDF1E2"
+            android:padding="22dp"
+            android:layout_marginTop="25dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hello, Food Saver! 🌿"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#286D49"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Small acts of sharing can make a big difference."
+                android:textSize="14sp"
+                android:textColor="#52745D"
+                android:layout_marginTop="10dp"/>
+
+        </LinearLayout>
+
+        <!-- Section Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="What would you like to do?"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#35594A"
+            android:layout_marginTop="28dp"/>
+
+        <!-- Donate Food -->
+        <Button
+            android:id="@+id/btnDonate"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="♡  Donate Surplus Food"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:backgroundTint="#27845D"
+            android:layout_marginTop="18dp"/>
+
+        <!-- Explore Food -->
+        <Button
+            android:id="@+id/btnExplore"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:text="⌕  Explore Available Food"
+            android:textSize="16sp"
+            android:textColor="#27845D"
+            android:textAllCaps="false"
+            android:backgroundTint="#DDF1E2"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Available Food Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Available Food 🍃"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#35594A"
+            android:layout_marginTop="30dp"/>
+
+        <!-- Food Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="18dp"
+            android:layout_marginTop="15dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🥗  Fresh Vegetable Meals"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="#35594A"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quantity: 10 meal portions"
+                android:textSize="14sp"
+                android:textColor="#668875"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status: Available for collection"
+                android:textSize="13sp"
+                android:textColor="#27845D"
+                android:layout_marginTop="6dp"/>
+
+        </LinearLayout>
+
+        <!-- Login Button: New Addition -->
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Login"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:textAllCaps="false"
+            android:backgroundTint="#287A50"
+            android:layout_marginTop="25dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Together, let's make every meal count. 💚"
+            android:textSize="14sp"
+            android:textColor="#668875"
+            android:gravity="center"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
