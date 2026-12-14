@@ -1,3 +1,7 @@
 <resources>
+<<<<<<< HEAD
     <string name="app_name">sharedpreference</string>
+=======
+    <string name="app_name">sharebite</string>
+>>>>>>> 7e7ea8b03ca190416609c8f0a694a557f4ceb8c2
 </resources>

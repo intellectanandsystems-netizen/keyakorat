@@ -1,9 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
+<<<<<<< HEAD
     <style name="Base.Theme.Sharedpreference" parent="Theme.Material3.DayNight.NoActionBar">
+=======
+    <style name="Base.Theme.Sharebite" parent="Theme.Material3.DayNight.NoActionBar">
+>>>>>>> 7e7ea8b03ca190416609c8f0a694a557f4ceb8c2
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
+<<<<<<< HEAD
     <style name="Theme.Sharedpreference" parent="Base.Theme.Sharedpreference" />
+=======
+    <style name="Theme.Sharebite" parent="Base.Theme.Sharebite" />
+>>>>>>> 7e7ea8b03ca190416609c8f0a694a557f4ceb8c2
 </resources>
