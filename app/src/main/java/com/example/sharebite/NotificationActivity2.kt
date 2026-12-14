@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.example.sharedpreference.R
 
 class NotificationActivity2 : AppCompatActivity() {
 
@@ -32,34 +33,25 @@ class NotificationActivity2 : AppCompatActivity() {
             )
         }
 
-        btnNotify.setOnClickListener {
+        btnNotify?.setOnClickListener {
             showNotification()
         }
     }
 
     private fun createNotificationChannel() {
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-
             val channel = NotificationChannel(
                 channelId,
                 "Assignment Notifications",
                 NotificationManager.IMPORTANCE_HIGH
             )
-
-            channel.description =
-                "Notifications about student assignments"
-
-            val manager = getSystemService(
-                Context.NOTIFICATION_SERVICE
-            ) as NotificationManager
-
+            channel.description = "Notifications about student assignments"
+            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.createNotificationChannel(channel)
         }
     }
 
     private fun showNotification() {
-
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(
                 this,
@@ -69,18 +61,14 @@ class NotificationActivity2 : AppCompatActivity() {
             return
         }
 
-        val notification =
-            NotificationCompat.Builder(this, channelId)
-                .setSmallIcon(R.drawable.ic_launcher_foreground)
-                .setContentTitle("Assignment Reminder")
-                .setContentText(
-                    "Your Python assignment is pending. Submit it today!"
-                )
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setAutoCancel(true)
-                .build()
+        val notification = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setContentTitle("Assignment Reminder")
+            .setContentText("Your Python assignment is pending. Submit it today!")
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .build()
 
-        NotificationManagerCompat.from(this)
-            .notify(101, notification)
+        NotificationManagerCompat.from(this).notify(101, notification)
     }
 }

@@ -1,17 +1,19 @@
 package com.example.sharebite
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.sharebite.customer
-import com.example.sharebite.R
+import com.example.sharedpreference.R
+
 class CustomerAdapter(
     private var customerList: List<customer>,
     private val onEditClick: (customer) -> Unit,
     private val onDeleteClick: (customer) -> Unit
 ) : RecyclerView.Adapter<CustomerAdapter.CustomerViewHolder>() {
+
     class CustomerViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvCid: TextView = itemView.findViewById(R.id.tvCid)
         val tvCname: TextView = itemView.findViewById(R.id.tvCname)
@@ -19,6 +21,7 @@ class CustomerAdapter(
         val btnEdit: Button = itemView.findViewById(R.id.btnEdit)
         val btnDelete: Button = itemView.findViewById(R.id.btnDelete)
     }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CustomerViewHolder {
         val view = LayoutInflater.from(parent.context).inflate(R.layout.item_customer, parent, false)
         return CustomerViewHolder(view)

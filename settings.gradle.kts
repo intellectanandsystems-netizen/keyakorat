@@ -19,11 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-<<<<<<< HEAD
 rootProject.name = "sharedpreference"
 include(":app")
- 
-=======
-rootProject.name = "sharebite"
-include(":app")
->>>>>>> 7e7ea8b03ca190416609c8f0a694a557f4ceb8c2

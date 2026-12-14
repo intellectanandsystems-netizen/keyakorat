@@ -1,11 +1,10 @@
-
 package com.example.sharebite
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.sharedpreference.R
 
 class MainActivity : AppCompatActivity() {
 
@@ -13,36 +12,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val donateButton = findViewById<Button>(R.id.btnDonate)
-        val exploreButton = findViewById<Button>(R.id.btnExplore)
-        val loginButton = findViewById<Button>(R.id.btnLogin)
+        val btn1 = findViewById<Button>(R.id.btn1)
 
-        // Donate Food Button
-        donateButton.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Donate Food selected 💚",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        // Explore Food Button
-        exploreButton.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Explore Food selected 🥗",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
-
-        // Login Button - Open CustomerActivity
-        loginButton.setOnClickListener {
-
-            val intent = Intent(
-                this,
-                CustomerActivity::class.java
-            )
-
+        btn1?.setOnClickListener {
+            val intent = Intent(this, CustomerActivity::class.java)
             startActivity(intent)
         }
     }

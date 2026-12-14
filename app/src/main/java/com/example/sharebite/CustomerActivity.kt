@@ -1,6 +1,5 @@
 package com.example.sharebite
 
-import android.database.DatabaseErrorHandler
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -13,6 +12,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.sharedpreference.R
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.textfield.TextInputEditText
 
@@ -43,7 +43,7 @@ class CustomerActivity : AppCompatActivity() {
             insets
         }
 
-        dbHelper =  DatabaseHelper(this)
+        dbHelper = DatabaseHelper(this)
 
         val toolbar = findViewById<MaterialToolbar>(R.id.toolbar)
         toolbar.setNavigationOnClickListener { finish() }
@@ -117,7 +117,6 @@ class CustomerActivity : AppCompatActivity() {
 
         val cid = selectedCustomerCid
         if (cid == null) {
-            // INSERT (Create)
             val result = dbHelper.insertCustomer(name, city)
             if (result != -1L) {
                 Toast.makeText(this, "Customer added successfully (CID: $result)", Toast.LENGTH_SHORT).show()
@@ -127,7 +126,6 @@ class CustomerActivity : AppCompatActivity() {
                 Toast.makeText(this, "Failed to add customer", Toast.LENGTH_SHORT).show()
             }
         } else {
-            // UPDATE
             val rowsAffected = dbHelper.updateCustomer(cid, name, city)
             if (rowsAffected > 0) {
                 Toast.makeText(this, "Customer updated successfully", Toast.LENGTH_SHORT).show()
