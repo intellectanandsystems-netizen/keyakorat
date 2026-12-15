@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F8F1">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="155dp"
+            android:layout_height="155dp"
+            android:src="@drawable/sharebite_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="ShareBite logo"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sharing food, spreading smiles ♡"
+            android:textSize="16sp"
+            android:textColor="#27845D"
+            android:gravity="center" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Good food deserves another chance."
+            android:textSize="14sp"
+            android:textColor="#668875"
+            android:layout_marginTop="8dp"
+            android:gravity="center"/>
+
+        <ProgressBar
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="45dp"
+            android:indeterminateTint="#399B68"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="30dp"
+        android:text="MADE WITH CARE ♡"
+        android:textSize="11sp"
+        android:textColor="#83A58C"
+        android:letterSpacing="0.12"/>
+
+</RelativeLayout>

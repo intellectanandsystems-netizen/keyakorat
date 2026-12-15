@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="deploymentTargetSelector">
+    <selectionStates>
+      <SelectionState runConfigName="app">
+        <option name="selectionMode" value="DROPDOWN" />
+<<<<<<< HEAD
+        <DialogSelection />
+=======
+>>>>>>> 7e7ea8b03ca190416609c8f0a694a557f4ceb8c2
+      </SelectionState>
+    </selectionStates>
+  </component>
+</project>
