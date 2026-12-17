@@ -16,17 +16,16 @@ class LoginActivity : AppCompatActivity() {
         val password = findViewById<EditText>(R.id.etPassword)
         val remember = findViewById<CheckBox>(R.id.cbRemember)
 
-        val prefs = getSharedPreferences(
-            "CampusPrefs", MODE_PRIVATE
-        )
+        val prefs = getSharedPreferences("CampusPrefs", MODE_PRIVATE)
+
+        val registrationEmail = intent.getStringExtra("email")
+        val photoUri = intent.getStringExtra("photoUri")
 
         email.setText(
-            intent.getStringExtra("email")
-                ?: prefs.getString("email", "")
+            registrationEmail ?: prefs.getString("email", "")
         )
 
-        remember.isChecked =
-            prefs.getBoolean("remember", false)
+        remember.isChecked = prefs.getBoolean("remember", false)
 
         findViewById<Button>(R.id.btnLogin).setOnClickListener {
 
@@ -35,25 +34,22 @@ class LoginActivity : AppCompatActivity() {
 
             if (user.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(
-                    this, "Enter email and password",
+                    this,
+                    "Enter email and password",
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
 
                 prefs.edit().apply {
                     putBoolean("remember", remember.isChecked)
-                    putString(
-                        "email",
-                        if (remember.isChecked) user else ""
-                    )
+                    putString("email", if (remember.isChecked) user else "")
                     apply()
                 }
 
-                val dashboard = Intent(
-                    this, DashboardActivity::class.java
-                )
-
+                val dashboard = Intent(this, DashboardActivity::class.java)
                 dashboard.putExtra("studentName", user)
+                dashboard.putExtra("photoUri", photoUri)
+
                 startActivity(dashboard)
                 finish()
             }
@@ -68,9 +64,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnRegister).setOnClickListener {
-            startActivity(
-                Intent(this, RegistrationActivity::class.java)
-            )
+            startActivity(Intent(this, RegistrationActivity::class.java))
         }
     }
 }
