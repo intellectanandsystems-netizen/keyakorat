@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3F9F3"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="My Attendance ♡"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#287A50"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAttendance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Overall Attendance"
+                android:textColor="#287A50"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/tvOverall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="85%"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textColor="#287A50"
+                android:gravity="center"
+                android:layout_marginTop="10dp"/>
+
+            <ProgressBar
+                android:id="@+id/progressOverall"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:max="100"
+                android:progress="85"
+                android:progressTint="#287A50"
+                android:layout_marginTop="12dp"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTotalLectures"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Lectures: 100"
+            android:textSize="17sp"
+            android:textColor="#333333"
+            android:padding="12dp"
+            android:layout_marginTop="15dp"/>
+
+        <TextView
+            android:id="@+id/tvPresent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Present: 85"
+            android:textSize="17sp"
+            android:textColor="#287A50"
+            android:padding="12dp"/>
+
+        <TextView
+            android:id="@+id/tvAbsent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Absent: 15"
+            android:textSize="17sp"
+            android:textColor="#D9534F"
+            android:padding="12dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Subject-wise Attendance"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:textColor="#287A50"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Subject 1 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Android Development - 90%"
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:padding="8dp"/>
+
+        <ProgressBar
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:max="100"
+            android:progress="90"
+            android:progressTint="#287A50"/>
+
+        <!-- Subject 2 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Java Programming - 85%"
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:padding="8dp"
+            android:layout_marginTop="12dp"/>
+
+        <ProgressBar
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:max="100"
+            android:progress="85"
+            android:progressTint="#287A50"/>
+
+        <!-- Subject 3 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Database Management - 75%"
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:padding="8dp"
+            android:layout_marginTop="12dp"/>
+
+        <ProgressBar
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:max="100"
+            android:progress="75"
+            android:progressTint="#287A50"/>
+
+        <!-- Subject 4 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Python Programming - 80%"
+            android:textSize="16sp"
+            android:textColor="#333333"
+            android:padding="8dp"
+            android:layout_marginTop="12dp"/>
+
+        <ProgressBar
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:max="100"
+            android:progress="80"
+            android:progressTint="#287A50"/>
+
+    </LinearLayout>
+</ScrollView>
