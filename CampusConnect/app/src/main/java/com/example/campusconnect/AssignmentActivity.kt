@@ -1,14 +1,13 @@
-
 package com.example.campusconnect
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -289,12 +288,14 @@ class AssignmentActivity : AppCompatActivity() {
             }
 
             holder.button.setOnClickListener {
-
-                Toast.makeText(
-                    holder.itemView.context,
-                    "Assignment: ${item.title}",
-                    Toast.LENGTH_LONG
-                ).show()
+                val context = holder.itemView.context
+                val intent = Intent(context, AssignmentSubmissionActivity::class.java).apply {
+                    putExtra("title", item.title)
+                    putExtra("subject", item.subject)
+                    putExtra("deadline", item.deadline)
+                    putExtra("instructions", item.instructions)
+                }
+                context.startActivity(intent)
             }
         }
 

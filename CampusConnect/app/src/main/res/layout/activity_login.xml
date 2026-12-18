@@ -7,7 +7,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center"
         android:padding="25dp">
@@ -18,8 +18,7 @@
             android:src="@android:drawable/ic_menu_myplaces"
             android:contentDescription="College logo"
             android:background="#DCEFE1"
-            android:padding="15dp"
-           />
+            android:padding="15dp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -27,19 +26,19 @@
             android:text="CampusConnect ♡"
             android:textSize="30sp"
             android:textStyle="bold"
-            android:textColor="#287A50"
+            android:textColor="#1B5E20"
             android:gravity="center"
-            android:layout_marginTop="15dp"/>
+            android:layout_marginTop="15dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Your campus, one connection."
             android:textSize="15sp"
-            android:textColor="#668875"
+            android:textColor="#405C48"
             android:gravity="center"
             android:layout_marginTop="5dp"
-            android:layout_marginBottom="35dp"/>
+            android:layout_marginBottom="35dp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -47,34 +46,40 @@
             android:text="Welcome Back!"
             android:textSize="23sp"
             android:textStyle="bold"
-            android:textColor="#287A50"/>
+            android:textColor="#1B5E20" />
 
         <EditText
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Email Address"
+            android:textColor="#222222"
+            android:textColorHint="#666666"
             android:inputType="textEmailAddress"
             android:layout_marginTop="20dp"
-            android:backgroundTint="#287A50"/>
+            android:backgroundTint="#287A50"
+            android:padding="10dp" />
 
         <EditText
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Password"
+            android:textColor="#222222"
+            android:textColorHint="#666666"
             android:inputType="textPassword"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#287A50"/>
+            android:backgroundTint="#287A50"
+            android:padding="10dp" />
 
         <CheckBox
             android:id="@+id/cbRemember"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Remember Me"
-            android:textColor="#668875"
+            android:textColor="#222222"
             android:buttonTint="#287A50"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="8dp" />
 
         <Button
             android:id="@+id/btnLogin"
@@ -83,33 +88,33 @@
             android:text="LOGIN"
             android:textColor="#FFFFFF"
             android:backgroundTint="#287A50"
-            android:layout_marginTop="15dp"/>
+            android:layout_marginTop="15dp" />
 
         <Button
             android:id="@+id/btnForgot"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:text="Forgot Password?"
-            android:textColor="#287A50"
+            android:textColor="#1B5E20"
             android:backgroundTint="#DCEFE1"
-            android:layout_marginTop="10dp"/>
+            android:layout_marginTop="10dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Don't have an account?"
-            android:textColor="#668875"
+            android:textColor="#405C48"
             android:gravity="center"
-            android:layout_marginTop="20dp"/>
+            android:layout_marginTop="20dp" />
 
         <Button
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="CREATE NEW ACCOUNT"
-            android:textColor="#287A50"
+            android:textColor="#1B5E20"
             android:backgroundTint="#DCEFE1"
-            android:layout_marginTop="5dp"/>
+            android:layout_marginTop="5dp" />
 
     </LinearLayout>
 </ScrollView>

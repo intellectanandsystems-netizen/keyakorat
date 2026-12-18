@@ -17,7 +17,7 @@
             android:text="Student Registration"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="#287A50"
+            android:textColor="#1B5E20"
             android:gravity="center"
             android:layout_marginBottom="20dp"/>
 
@@ -36,7 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Tap to select profile photo"
-            android:textColor="#668875"
+            android:textColor="#405C48"
             android:layout_gravity="center"
             android:layout_margin="10dp"/>
 
@@ -45,81 +45,94 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Student Full Name"
+            android:textColor="#222222"
+            android:textColorHint="#666666"
             android:inputType="textPersonName"
-            android:backgroundTint="#287A50"/>
+            android:backgroundTint="#287A50"
+            android:padding="10dp"/>
 
         <EditText
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Email Address"
+            android:textColor="#222222"
+            android:textColorHint="#666666"
             android:inputType="textEmailAddress"
             android:layout_marginTop="10dp"
-            android:backgroundTint="#287A50"/>
+            android:backgroundTint="#287A50"
+            android:padding="10dp"/>
 
         <EditText
             android:id="@+id/etMobile"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Mobile Number"
+            android:textColor="#222222"
+            android:textColorHint="#666666"
             android:inputType="phone"
             android:maxLength="10"
             android:layout_marginTop="10dp"
-            android:backgroundTint="#287A50"/>
-
-        <!-- Create Password -->
+            android:backgroundTint="#287A50"
+            android:padding="10dp"/>
 
         <EditText
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Create Password"
+            android:textColor="#222222"
+            android:textColorHint="#666666"
             android:inputType="textPassword"
             android:layout_marginTop="10dp"
-            android:backgroundTint="#287A50"/>
-
-        <!-- Confirm Password -->
+            android:backgroundTint="#287A50"
+            android:padding="10dp"/>
 
         <EditText
             android:id="@+id/etConfirmPassword"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:hint="Confirm Password"
+            android:textColor="#222222"
+            android:textColorHint="#666666"
             android:inputType="textPassword"
             android:layout_marginTop="10dp"
-            android:backgroundTint="#287A50"/>
+            android:backgroundTint="#287A50"
+            android:padding="10dp"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Select Course"
             android:textStyle="bold"
-            android:textColor="#287A50"
+            android:textColor="#1B5E20"
             android:layout_marginTop="15dp"/>
 
         <Spinner
             android:id="@+id/spCourse"
             android:layout_width="match_parent"
-            android:layout_height="55dp"/>
+            android:layout_height="55dp"
+            android:backgroundTint="#287A50"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Select Semester"
             android:textStyle="bold"
-            android:textColor="#287A50"/>
+            android:textColor="#1B5E20"/>
 
         <Spinner
             android:id="@+id/spSemester"
             android:layout_width="match_parent"
-            android:layout_height="55dp"/>
+            android:layout_height="55dp"
+            android:backgroundTint="#287A50"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Gender"
             android:textStyle="bold"
-            android:textColor="#287A50"
+            android:textColor="#1B5E20"
             android:layout_marginTop="12dp"/>
 
         <RadioGroup
@@ -132,19 +145,25 @@
                 android:id="@+id/rbMale"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Male"/>
+                android:text="Male"
+                android:textColor="#222222"
+                android:buttonTint="#287A50"/>
 
             <RadioButton
                 android:id="@+id/rbFemale"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Female"/>
+                android:text="Female"
+                android:textColor="#222222"
+                android:buttonTint="#287A50"/>
 
             <RadioButton
                 android:id="@+id/rbOther"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Other"/>
+                android:text="Other"
+                android:textColor="#222222"
+                android:buttonTint="#287A50"/>
 
         </RadioGroup>
 
@@ -153,7 +172,7 @@
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="Select Date of Birth"
-            android:textColor="#287A50"
+            android:textColor="#1B5E20"
             android:backgroundTint="#DCEFE1"
             android:layout_marginTop="12dp"/>
 
