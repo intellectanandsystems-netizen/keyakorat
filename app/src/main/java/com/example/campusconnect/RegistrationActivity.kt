@@ -1,4 +1,3 @@
-
 package com.example.campusconnect
 
 import android.app.DatePickerDialog
@@ -154,6 +153,21 @@ class RegistrationActivity : AppCompatActivity() {
 
             val selectedGender =
                 findViewById<RadioButton>(genderId).text.toString()
+
+            // Save to StudentProfile preferences
+            getSharedPreferences("StudentProfile", MODE_PRIVATE).edit().apply {
+                putString("studentId", "CC" + (100..999).random())
+                putString("studentName", studentName)
+                putString("email", studentEmail)
+                putString("mobile", studentMobile)
+                putString("course", course.selectedItem.toString())
+                putString("semester", semester.selectedItem.toString())
+                putString("gender", selectedGender)
+                putString("dob", dob.text.toString())
+                putString("password", studentPassword)
+                putString("profilePhotoUri", selectedPhotoUri)
+                apply()
+            }
 
             Toast.makeText(
                 this,

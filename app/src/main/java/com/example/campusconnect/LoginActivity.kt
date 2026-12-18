@@ -1,4 +1,3 @@
-
 package com.example.campusconnect
 
 import android.content.Intent
@@ -17,12 +16,14 @@ class LoginActivity : AppCompatActivity() {
         val remember = findViewById<CheckBox>(R.id.cbRemember)
 
         val prefs = getSharedPreferences("CampusPrefs", MODE_PRIVATE)
+        val profilePrefs = getSharedPreferences("StudentProfile", MODE_PRIVATE)
 
         val registrationEmail = intent.getStringExtra("email")
         val photoUri = intent.getStringExtra("photoUri")
+            ?: profilePrefs.getString("profilePhotoUri", null)
 
         email.setText(
-            registrationEmail ?: prefs.getString("email", "")
+            registrationEmail ?: prefs.getString("email", profilePrefs.getString("email", "") ?: "")
         )
 
         remember.isChecked = prefs.getBoolean("remember", false)
@@ -46,8 +47,11 @@ class LoginActivity : AppCompatActivity() {
                     apply()
                 }
 
+                val savedName = profilePrefs.getString("studentName", null)
+                val displayName = savedName ?: if (user.contains("@")) user.substringBefore('@') else user
+
                 val dashboard = Intent(this, DashboardActivity::class.java)
-                dashboard.putExtra("studentName", user)
+                dashboard.putExtra("studentName", displayName)
                 dashboard.putExtra("photoUri", photoUri)
 
                 startActivity(dashboard)

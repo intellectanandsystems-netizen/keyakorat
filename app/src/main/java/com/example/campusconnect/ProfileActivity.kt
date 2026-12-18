@@ -1,4 +1,3 @@
-
 package com.example.campusconnect
 
 import android.app.AlertDialog
@@ -91,12 +90,14 @@ class ProfileActivity : AppCompatActivity() {
 
         // Load saved photo
         val photoPath = prefs.getString("profilePhotoPath", null)
+        val photoUriStr = prefs.getString("profilePhotoUri", null)
 
-        if (photoPath != null) {
-            val photoFile = File(photoPath)
-
-            if (photoFile.exists()) {
-                imgProfile.setImageURI(Uri.fromFile(photoFile))
+        if (photoPath != null && File(photoPath).exists()) {
+            imgProfile.setImageURI(Uri.fromFile(File(photoPath)))
+        } else if (photoUriStr != null) {
+            try {
+                imgProfile.setImageURI(Uri.parse(photoUriStr))
+            } catch (_: Exception) {
             }
         }
 
@@ -202,7 +203,7 @@ class ProfileActivity : AppCompatActivity() {
                     studentName = newName
                     studentEmail = newEmail
                     studentMobile =
-                        if (newMobile.isEmpty()) "Not provided" else newMobile
+                        newMobile.ifEmpty { "Not provided" }
 
                     studentCourse = courseInput.text.toString().trim()
                     studentSemester = semesterInput.text.toString().trim()

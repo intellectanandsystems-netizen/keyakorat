@@ -55,7 +55,7 @@
             android:id="@+id/tvName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Name: Student Name"
+            android:text="Name: Student name"
             android:textSize="16sp"
             android:textColor="#333333"
             android:padding="12dp"/>
