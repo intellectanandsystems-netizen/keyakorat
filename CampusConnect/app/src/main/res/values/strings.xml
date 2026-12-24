@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">CampusConnect</string>
+
+    <!-- Assignment Submission -->
+    <string name="assignment_submission_title">Assignment Submission</string>
+    <string name="assignment_submission_subtitle">Submit your work before the deadline.</string>
+    <string name="assignment_details_heading">Assignment Details</string>
+    <string name="assignment_title_label">Assignment Title</string>
+    <string name="assignment_title_value">Android Application Development</string>
+    <string name="assignment_subject_label">Subject</string>
+    <string name="assignment_subject_value">Mobile Application Development</string>
+    <string name="assignment_due_date">Due Date: 25 December 2026</string>
+    <string name="upload_assignment_heading">Upload Assignment</string>
+    <string name="document_icon_desc">Document icon</string>
+    <string name="choose_document_title">Choose your document</string>
+    <string name="no_file_selected">No file selected</string>
+    <string name="browse_files">Browse Files</string>
+    <string name="submission_remarks_heading">Submission Remarks</string>
+    <string name="write_remarks_hint">Write your remarks here&#8230;</string>
+    <string name="submit_assignment">Submit Assignment</string>
+
+    <!-- Examination Schedule -->
+    <string name="examination_schedule_title">Examination Schedule</string>
+    <string name="examination_schedule_subtitle">Stay prepared for your upcoming exams.</string>
+    <string name="exam_session_header">EXAM SESSION</string>
+    <string name="semester_examination_title">Semester Examination</string>
+    <string name="upcoming_exams_header">Upcoming Exams</string>
+</resources>

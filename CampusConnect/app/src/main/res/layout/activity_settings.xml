@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F7FC"
+    android:padding="18dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Settings &amp; Preferences"
+            android:textColor="#172B4D"
+            android:textSize="25sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Manage your account settings and preferences"
+            android:textColor="#78869B"
+            android:textSize="14sp"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/btnEditProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="👤   Edit Profile"
+                    android:textColor="#172B4D"
+                    android:textSize="16sp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                <TextView
+                    android:id="@+id/btnChangePassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="🔑   Change Password"
+                    android:textColor="#172B4D"
+                    android:textSize="16sp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                <TextView
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="🔔   Notifications Settings"
+                    android:textColor="#172B4D"
+                    android:textSize="16sp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                <TextView
+                    android:id="@+id/btnDarkMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="🌙   Dark Mode Option"
+                    android:textColor="#172B4D"
+                    android:textSize="16sp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                <TextView
+                    android:id="@+id/btnAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="ℹ   About Application"
+                    android:textColor="#172B4D"
+                    android:textSize="16sp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                <TextView
+                    android:id="@+id/btnLogout"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="↪   Logout"
+                    android:textColor="#D32F2F"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+</ScrollView>
