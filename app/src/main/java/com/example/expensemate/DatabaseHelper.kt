@@ -1,4 +1,3 @@
-
 package com.example.expensemate
 
 import android.content.ContentValues
@@ -128,10 +127,6 @@ class DatabaseHelper(context: Context) :
         return userId
     }
 
-    // =================================
-    // NEW DASHBOARD FUNCTIONS
-    // =================================
-
     // Get User Name
     fun getUserName(userId: Int): String {
 
@@ -176,6 +171,157 @@ class DatabaseHelper(context: Context) :
         cursor.close()
 
         return total
+    }
+
+    // Get Transaction Count
+    fun getTransactionCount(userId: Int): Int {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT COUNT(tid) FROM $TABLE_TRANSACTIONS WHERE uid = ? AND type = 'Expense'",
+            arrayOf(userId.toString())
+        )
+        var count = 0
+        if (cursor.moveToFirst()) {
+            count = cursor.getInt(0)
+        }
+        cursor.close()
+        return count
+    }
+
+    // Get Category Totals
+    fun getCategoryTotals(userId: Int): Map<String, Double> {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT category, SUM(amount) FROM $TABLE_TRANSACTIONS WHERE uid = ? AND type = 'Expense' GROUP BY category",
+            arrayOf(userId.toString())
+        )
+        val totals = mutableMapOf<String, Double>()
+        while (cursor.moveToNext()) {
+            val category = cursor.getString(0) ?: "Other"
+            val total = cursor.getDouble(1)
+            totals[category] = total
+        }
+        cursor.close()
+        return totals
+    }
+
+    // Save Expense
+    fun addExpense(
+        userId: Int,
+        title: String,
+        amount: Double,
+        category: String,
+        date: String,
+        note: String
+    ): Boolean {
+
+        if (
+            userId <= 0 ||
+            title.isBlank() ||
+            amount <= 0 ||
+            !amount.isFinite() ||
+            date.isBlank()
+        ) {
+            return false
+        }
+
+        val db = writableDatabase
+
+        val values = ContentValues().apply {
+            put("uid", userId)
+            put("amount", amount)
+            put("type", "Expense")
+            put("category", category)
+            put("date", date)
+            put("description", "$title | $note")
+        }
+
+        val result = db.insert(TABLE_TRANSACTIONS, null, values)
+
+        return result != -1L
+    }
+
+    // Update Expense
+    fun updateExpense(
+        tid: Int,
+        title: String,
+        amount: Double,
+        category: String,
+        date: String,
+        note: String
+    ): Boolean {
+        if (tid <= 0 || title.isBlank() || amount <= 0 || !amount.isFinite() || date.isBlank()) {
+            return false
+        }
+
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put("amount", amount)
+            put("category", category)
+            put("date", date)
+            put("description", "$title | $note")
+        }
+
+        val rows = db.update(TABLE_TRANSACTIONS, values, "tid = ?", arrayOf(tid.toString()))
+        return rows > 0
+    }
+
+    // Delete Expense
+    fun deleteExpense(tid: Int): Boolean {
+        val db = writableDatabase
+        val rows = db.delete(TABLE_TRANSACTIONS, "tid = ?", arrayOf(tid.toString()))
+        return rows > 0
+    }
+
+    // Get All Expenses as ExpenseItem list
+    fun getExpensesList(userId: Int): List<ExpenseItem> {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            """
+            SELECT tid, amount, category, date, description
+            FROM $TABLE_TRANSACTIONS
+            WHERE uid = ? AND type = 'Expense'
+            ORDER BY tid DESC
+            """.trimIndent(),
+            arrayOf(userId.toString())
+        )
+
+        val list = mutableListOf<ExpenseItem>()
+        while (cursor.moveToNext()) {
+            val tid = cursor.getInt(0)
+            val amount = cursor.getDouble(1)
+            val category = cursor.getString(2) ?: "Other"
+            val date = cursor.getString(3) ?: ""
+            val desc = cursor.getString(4) ?: ""
+
+            var title = desc
+            var note = ""
+            if (desc.contains(" | ")) {
+                val parts = desc.split(" | ", limit = 2)
+                title = parts[0]
+                if (parts.size > 1) {
+                    note = parts[1]
+                }
+            }
+
+            list.add(ExpenseItem(tid, amount, category, date, title, note))
+        }
+        cursor.close()
+        return list
+    }
+
+    // Get All Expenses Cursor (for legacy support if needed)
+    fun getAllExpenses(userId: Int): android.database.Cursor {
+        val db = readableDatabase
+        return db.rawQuery(
+            """
+            SELECT tid, amount, category, date, description
+            FROM $TABLE_TRANSACTIONS
+            WHERE uid = ? AND type = 'Expense'
+            ORDER BY tid DESC
+            """.trimIndent(),
+            arrayOf(userId.toString())
+        )
     }
 
 }

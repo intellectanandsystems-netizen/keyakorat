@@ -16,12 +16,11 @@
         <activity
             android:name=".SplashActivity"
             android:exported="true">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
         <!-- Login Screen -->
@@ -42,6 +41,23 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Add Expense Screen -->
+        <activity
+            android:name=".AddExpenseActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Expense List Screen -->
+        <activity
+            android:name=".ExpenseListActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Expense Detail Screen -->
+        <activity
+            android:name=".ExpenseDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
